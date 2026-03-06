@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overlens Starter Kit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Inter:wght@400&display=swap" rel="stylesheet" />
+
+  <!-- ═══════════════════════════════════════════════
+       IMAGENS troque as URLs aqui para atualizar
+       Tamanho recomendado: 900×500px (seções)
+                            1200×600px (mosaico principal)
+  ════════════════════════════════════════════════ -->
+  <script>
+    const IMAGENS = {
+      parte1:        "parte1.jpg",
+      parte2:        "parte2.png",
+      parte3:        "parte3.png",
+      parte4:        "parte4.jpg",
+      parte6:        "parte6.png",
+    };
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelector("#img-parte1").src  = IMAGENS.parte1;
+      document.querySelector("#img-parte2").src  = IMAGENS.parte2;
+      document.querySelector("#img-parte3").src  = IMAGENS.parte3;
+      document.querySelector("#img-parte4").src  = IMAGENS.parte4;
+      document.querySelector("#img-parte6").src  = IMAGENS.parte6;
+    });
+  </script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:     #000000;
+      --s1:     #0a0a0a;
+      --s2:     #111111;
+      --border: rgba(255,255,255,0.1);
+      --text:   #bbbbbb;
+      --muted:  #555555;
+      --white:  #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── OUTFIT = MEDIUM (500) em tudo ── */
+    h1, h2, h3, h4,
+    .nav-logo, .nav-links a,
+    .label, .cat-title, .badge,
+    .tool-name, .tool-url, .prog-label,
+    .foot-logo, .foot-quote,
+    .hero-tag, .btn, .soc-btn,
+    .card h3, .level h3, .sum-item strong {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 64px;
+      background: rgba(0,0,0,0.94);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 52px;
+    }
+    .nav-logo { font-size: 17px; letter-spacing: .18em; color: var(--white); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { font-size: 11px; letter-spacing: .14em; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── BOTÕES REDONDOS ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; letter-spacing: .14em;
+      padding: 14px 36px;
+      border-radius: 100px;
+      text-decoration: none; transition: all .2s; cursor: pointer; border: none;
+    }
+    .btn-white  { background: var(--white); color: #000; }
+    .btn-white:hover { background: #ddd; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 1px solid rgba(255,255,255,.25);
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.05); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent);
+    }
+    .hero-line {
+      position: absolute; top: 0; left: 50%; width: 1px; height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(255,255,255,.08), transparent);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; max-width: 1020px;
+      padding: 0 32px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 10px; letter-spacing: .24em;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.2);
+      padding: 7px 22px; border-radius: 100px; margin-bottom: 40px;
+    }
+    .hero-tag::before {
+      content: ''; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--white);
+      animation: blink 1.8s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{ opacity:.25 } 50%{ opacity:1 } }
+    .hero h1 {
+      font-size: clamp(54px, 9.5vw, 112px);
+      line-height: .93;
+      color: var(--white); margin-bottom: 28px;
+      letter-spacing: -.01em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .hero-sub {
+      font-family: 'Inter', sans-serif; font-weight: 400;
+      font-size: 15px; color: var(--muted);
+      max-width: 520px; margin: 0 auto 48px; line-height: 1.75;
+      text-transform: none;
+    }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero-scroll {
+      position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      font-family: 'Outfit', sans-serif; font-weight: 500;
+      color: var(--muted); font-size: 9px; letter-spacing: .18em; text-transform: uppercase;
+    }
+    .scroll-bar {
+      width: 1px; height: 56px;
+      background: linear-gradient(to bottom, var(--white), transparent);
+      animation: fade 2s ease-in-out infinite;
+    }
+    @keyframes fade { 0%,100%{ opacity:.2 } 50%{ opacity:.7 } }
+
+    /* ── ALERT ── */
+    .alert-band {
+      background: var(--s1);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 52px; text-align: center;
+    }
+    .alert-band p {
+      font-family: 'Outfit', sans-serif; font-weight: 500;
+      font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--white); max-width: 800px; margin: 0 auto; line-height: 1.65;
+    }
+    .alert-band span { color: var(--muted); }
+
+    /* ── CONTAINER ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 52px; }
+
+    /* ── LABELS / TÍTULOS ── */
+    .label {
+      font-size: 10px; letter-spacing: .26em;
+      color: var(--muted); margin-bottom: 14px; display: block;
+    }
+    .sec-title {
+      font-size: clamp(36px, 5.5vw, 64px);
+      line-height: .96;
+      color: var(--white); margin-bottom: 22px;
+    }
+    .sec-body {
+      font-family: 'Inter', sans-serif; font-weight: 400;
+      font-size: 15px; color: var(--muted);
+      line-height: 1.85; max-width: 600px;
+      text-transform: none;
+    }
+    .divider { width: 40px; height: 1px; background: var(--muted); margin: 18px 0 26px; }
+
+    /* ── PART SECTIONS ── */
+    .part-wrap { padding: 120px 0; border-top: 1px solid var(--border); }
+    .part-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .part-grid.rev { direction: rtl; }
+    .part-grid.rev > * { direction: ltr; }
+    .part-img {
+      height: 500px; overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.07);
+      transition: transform .5s ease, box-shadow .5s ease;
+    }
+    .part-img:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+    .part-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .7s ease;
+    }
+    .part-img:hover img { transform: scale(1.04); }
+
+    /* ── QUOTE ── */
+    .quote {
+      border-left: 1px solid rgba(255,255,255,.2);
+      padding: 18px 24px; margin: 26px 0;
+    }
+    .quote p {
+      font-family: 'Inter', sans-serif; font-weight: 400;
+      font-size: 15px; font-style: italic;
+      color: var(--white); line-height: 1.65;
+      text-transform: none;
+    }
+
+
+    /* ── CARDS ── */
+    .cards-section {
+      padding: 110px 0;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 16px; margin-top: 60px;
+    }
+    .card {
+      background: #000; padding: 36px 32px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,255,255,.18);
+      box-shadow: 0 20px 48px rgba(0,0,0,.5);
+    }
+    .card-icon { font-size: 22px; margin-bottom: 18px; filter: grayscale(1); }
+    .card h3 { font-size: 12px; letter-spacing: .1em; color: var(--white); margin-bottom: 10px; }
+    .card p {
+      font-family: 'Inter', sans-serif; font-weight: 400;
+      font-size: 13px; color: var(--muted); line-height: 1.75;
+      text-transform: none;
+    }
+
+    /* ── FERRAMENTAS ── */
+    .tools-section { padding: 120px 0; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .tools-header { text-align: center; margin-bottom: 80px; }
+    .cat-title {
+      font-size: 10px; letter-spacing: .22em;
+      color: var(--muted);
+      margin-bottom: 20px; padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tools-cat { margin-bottom: 52px; }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(206px, 1fr));
+      gap: 10px;
+    }
+    .tool-card {
+      background: #000; padding: 20px 18px;
+      text-decoration: none;
+      display: flex; flex-direction: column; gap: 6px;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .tool-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,.18);
+      box-shadow: 0 16px 40px rgba(0,0,0,.5);
+    }
+    .tool-name { font-size: 12px; letter-spacing: .07em; color: var(--white); }
+    .tool-desc {
+      font-family: 'Inter', sans-serif; font-weight: 400;
+      font-size: 12px; color: var(--muted); line-height: 1.5;
+      text-transform: none;
+    }
+    .tool-url { font-size: 10px; letter-spacing: .1em; color: var(--muted); margin-top: 4px; }
+    .tool-card:hover .tool-url { color: var(--white); }
+
+    /* ── NÍVEIS ── */
+    .levels-section { padding: 120px 0; border-top: 1px solid var(--border); }
+    .levels-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 16px; margin-top: 60px;
+    }
+    .level {
+      background: #000; padding: 36px 32px;
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .level:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,255,255,.2);
+      box-shadow: 0 20px 48px rgba(0,0,0,.5);
+    }
+    .level.gold { border-color: rgba(255,255,255,.12); }
+    .level.gold:hover { border-color: rgba(255,255,255,.25); }
+    .level-num {
+      font-family: 'Outfit', sans-serif; font-weight: 500;
+      font-size: 100px;
+      color: rgba(255,255,255,.04);
+      position: absolute; top: -10px; right: 16px; line-height: 1;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 9px; letter-spacing: .2em;
+      padding: 4px 14px; border-radius: 100px; margin-bottom: 16px;
+    }
+    .badge-gray { background: rgba(255,255,255,.06); color: var(--muted); }
+    .badge-gold { background: rgba(255,255,255,.1); color: var(--white); }
+    .level h3 { font-size: 16px; letter-spacing: .05em; color: var(--white); margin-bottom: 10px; }
+    .level p {
+      font-family: 'Inter', sans-serif; font-weight: 400;
+      font-size: 13px; color: var(--muted); line-height: 1.7;
+      text-transform: none;
+    }
+
+    /* ── SÍNTESE ── */
+    .summary-section { padding: 120px 0; background: var(--bg); border-top: 1px solid var(--border); }
+    .summary-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; margin-top: 56px;
+    }
+    .sum-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 28px; background: #000;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .sum-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,.16);
+      box-shadow: 0 16px 40px rgba(0,0,0,.4);
+    }
+    .sum-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); flex-shrink: 0; margin-top: 10px; }
+    .sum-item p {
+      font-family: 'Inter', sans-serif; font-weight: 400;
+      font-size: 14px; color: var(--text); line-height: 1.75;
+      text-transform: none;
+    }
+    .sum-item strong { font-size: 12px; letter-spacing: .06em; color: var(--white); }
+
+    /* ── CTA ── */
+    .cta-section { padding: 160px 0; text-align: center; background: var(--bg); }
+    .cta-title { font-size: clamp(48px, 8vw, 88px); line-height: .95; color: var(--white); margin-bottom: 20px; }
+    .cta-sub {
+      font-family: 'Inter', sans-serif; font-weight: 400;
+      font-size: 15px; color: var(--muted);
+      max-width: 440px; margin: 0 auto 52px;
+      text-transform: none;
+    }
+    .programs-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 12px; max-width: 860px; margin: 0 auto 52px;
+    }
+    .prog {
+      background: #000; padding: 28px 22px; text-align: left;
+      border: 1px solid rgba(255,255,255,.08); border-radius: 12px;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .prog:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.2); box-shadow: 0 16px 40px rgba(0,0,0,.4); }
+    .prog.star { border-color: rgba(255,255,255,.14); }
+    .prog-label { font-size: 9px; letter-spacing: .22em; color: var(--white); margin-bottom: 10px; }
+    .prog p {
+      font-family: 'Inter', sans-serif; font-weight: 400;
+      font-size: 12px; color: var(--muted); line-height: 1.6;
+      text-transform: none;
+    }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+    .social-row { display: flex; gap: 10px; justify-content: center; }
+    .soc-btn {
+      font-size: 10px; letter-spacing: .16em;
+      color: var(--muted); text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 11px 26px; border-radius: 100px;
+      transition: all .2s;
+    }
+    .soc-btn:hover { color: var(--white); border-color: rgba(255,255,255,.3); }
+
+    /* ── SUCESSO ── */
+    .success-row { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+    .success-item { display: flex; gap: 14px; align-items: flex-start; }
+    .s-num {
+      width: 26px; height: 26px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 100px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-family: 'Outfit', sans-serif; font-weight: 500;
+      font-size: 11px; color: var(--white);
+    }
+    .success-item p {
+      font-family: 'Inter', sans-serif; font-weight: 400;
+      font-size: 14px; color: var(--text); line-height: 1.7;
+      text-transform: none;
+    }
+    .success-item strong {
+      font-size: 11px; letter-spacing: .07em; color: var(--white);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 56px 52px; text-align: center; background: var(--bg);
+    }
+    .foot-logo { font-size: 20px; letter-spacing: .18em; color: var(--white); margin-bottom: 14px; }
+    .foot-quote { font-size: 12px; letter-spacing: .06em; color: var(--muted); margin-bottom: 10px; }
+    .foot-copy {
+      font-family: 'Inter', sans-serif; font-weight: 400;
+      font-size: 12px; color: var(--muted); text-transform: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .container { padding: 0 24px; }
+      .part-grid { grid-template-columns: 1fr; gap: 32px; }
+      .part-grid.rev { direction: ltr; }
+      .part-img { height: 260px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .tools-grid { grid-template-columns: 1fr 1fr; }
+      .levels-grid { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .programs-grid { grid-template-columns: 1fr 1fr; }
+      .alert-band { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Overlens</div>
+  <ul class="nav-links">
+    <li><a href="#terreno">O Terreno</a></li>
+    <li><a href="#armadilhas">Armadilhas</a></li>
+    <li><a href="#ferramentas">Ferramentas</a></li>
+    <li><a href="#niveis">Níveis</a></li>
+    <li><a href="#comunidade">Comunidade</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-grid"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Overlens Starter Kit</div>
+    <h1><span>Lentes Infinitas</span><em>Mundos Infinitos</em></h1>
+    <p class="hero-sub">Não é um hobby, é uma missão.<br>Para quem escolhe liderar a transformação.</p>
+    <div class="hero-btns">
+      <a href="#terreno" class="btn btn-white">
+        Explorar o Kit
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="https://www.overlens.com.br" target="_blank" class="btn btn-outline">Acessar Overlens</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ALERT -->
+<div class="alert-band">
+  <p>Atenção <span>A cada semana que passa sem ação, a distância entre quem está em movimento e quem ficou de fora aumenta exponencialmente.</span></p>
+</div>
+
+<!-- PARTE 1 -->
+<section class="part-wrap" id="terreno">
+  <div class="container">
+    <div class="part-grid">
+      <div>
+        <span class="label">Parte 1</span>
+        <h2 class="sec-title">O Novo<br>Terreno</h2>
+        <div class="divider"></div>
+        <p class="sec-body">Houve um tempo em que criar era escasso. Fazer um filme exigia equipamentos caros, equipes grandes. Publicar um livro dependia de editoras. Esse tempo acabou.</p>
+        <div class="quote">
+          <p>"Quando a execução técnica se torna trivial, dominar técnicas deixa de garantir valor. O valor migrou para o critério para a capacidade de decidir o que merece ser criado."</p>
+        </div>
+        <p class="sec-body">A habilidade mais importante do criador do futuro não é a técnica. É o pensamento seletivo: a capacidade de decidir, com clareza, o que merece ser criado e o que não merece.</p>
+      </div>
+      <div class="part-img">
+        <img id="img-parte1" src="parte1.jpg" alt="O Novo Terreno" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTE 2 -->
+<section class="part-wrap">
+  <div class="container">
+    <div class="part-grid rev">
+      <div>
+        <span class="label">Parte 2</span>
+        <h2 class="sec-title">Identidade<br>e Autoria</h2>
+        <div class="divider"></div>
+        <p class="sec-body">Designer. Artista. Escritor. Fotógrafo. Músico. Essas palavras costumavam definir não apenas o que você fazia, mas quem você era. Esse modelo está se dissolvendo.</p>
+        <div class="quote">
+          <p>"Prompt não substitui a intenção. IA não substitui visão. Ferramentas são amplificadores amplificam o que você já tem."</p>
+        </div>
+        <p class="sec-body">Se você tem clareza, elas aceleram. Se você tem confusão, elas multiplicam a confusão.</p>
+      </div>
+      <div class="part-img">
+        <img id="img-parte2" src="parte2.png" alt="Identidade e Autoria" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTE 3 -->
+<section class="part-wrap">
+  <div class="container">
+    <div class="part-grid">
+      <div>
+        <span class="label">Parte 3</span>
+        <h2 class="sec-title">Sistemas e<br>Sobrevivência</h2>
+        <div class="divider"></div>
+        <p class="sec-body">Há uma diferença entre criar uma obra e construir um sistema. Criar uma obra é um ato. Construir um sistema é criar uma estrutura que continue funcionando depois que você para de empurrar.</p>
+        <div class="quote">
+          <p>"Criar uma obra é ação. Criar um sistema é sobrevivência."</p>
+        </div>
+        <p class="sec-body">O criador do futuro precisa criar primeiro e encontrar demanda depois. Gerar valor antes de capturar valor.</p>
+      </div>
+      <div class="part-img">
+        <img id="img-parte3" src="parte3.png" alt="Sistemas" />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PARTE 4 -->
+<section class="part-wrap">
+  <div class="container">
+    <div class="part-grid rev">
+      <div>
+        <span class="label">Parte 4</span>
+        <h2 class="sec-title">O Custo<br>Invisível</h2>
+        <div class="divider"></div>
+        <p class="sec-body">Ninguém fala sobre isso, mas criar de verdade é solitário no sentido prático: as decisões importantes são suas. Ninguém pode tomar por você. Ninguém pode validar antes de você agir.</p>
+        <div class="quote">
+          <p>"Criadores criteriosos parecem lentos em um mundo ansioso. Mas o que é construído com pressa raramente dura."</p>
+        </div>
+        <p class="sec-body">É por isso que a comunidade importa. Na Vanguarda, você não caminha sozinho. Diagnóstico, direção e cobrança mútua.</p>
+      </div>
+      <div class="part-img">
+        <img id="img-parte4" src="parte4.jpg" alt="Custo Invisível" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTE 5 ARMADILHAS -->
+<section class="cards-section" id="armadilhas">
+  <div class="container">
+    <div style="text-align:center;">
+      <span class="label" style="display:block; margin-bottom:14px;">Parte 5</span>
+      <h2 class="sec-title" style="margin-bottom:12px;">Armadilhas<br>e Confusões</h2>
+      <p style="font-family:'Inter',sans-serif; font-weight:400; font-size:15px; color:var(--muted);">O que não fazer confusões que destroem criadores promissores.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Produção ≠ Progresso</h3>
+        <p>Produzir muito não significa evoluir. Você pode criar mil peças e continuar no mesmo lugar. Progresso exige reflexão, ajuste e direção.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">○</div>
+        <h3>Visibilidade ≠ Valor</h3>
+        <p>Ser visto não significa ser relevante. Viralizar não significa importar. Números não medem impacto real.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">◇</div>
+        <h3>Comunidade ≠ Dependência</h3>
+        <p>Ter pessoas ao redor não significa que você precisa da aprovação delas para criar. Comunidade saudável é suporte, não muleta.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">↻</div>
+        <h3>Atualização ≠ Evolução</h3>
+        <p>Aprender ferramentas novas não significa melhorar. Evolução é vertical: profundidade, domínio, integração real.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">◻</div>
+        <h3>Intenção ≠ Entrega</h3>
+        <p>Querer criar não é criar. Planejar não é executar. O mundo responde ao que você faz, não ao que pretende fazer.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">—</div>
+        <h3>A Verdade</h3>
+        <p style="font-style:italic; color:var(--text);">"Nem tudo que cresce evolui. Nem tudo que viraliza permanece."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTE 6 -->
+<section class="part-wrap">
+  <div class="container">
+    <div class="part-grid">
+      <div>
+        <span class="label">Parte 6</span>
+        <h2 class="sec-title">Sucesso<br>Redefinido</h2>
+        <div class="divider"></div>
+        <p class="sec-body">Se sucesso significa escala e reconhecimento rápido, este manual não vai te ajudar a alcançá-lo. Mas há outro tipo de sucesso um que você controla.</p>
+        <div class="success-row">
+          <div class="success-item">
+            <div class="s-num">1</div>
+            <p><strong>Coerência</strong> O que você cria reflete o que você acredita. Sem dissonância entre trabalho e pessoa.</p>
+          </div>
+          <div class="success-item">
+            <div class="s-num">2</div>
+            <p><strong>Autonomia</strong> Você depende cada vez menos de permissão e validação externas.</p>
+          </div>
+          <div class="success-item">
+            <div class="s-num">3</div>
+            <p><strong>Continuidade</strong> Você continua criando independentemente das condições. Porque criar é o que você faz.</p>
+          </div>
+        </div>
+      </div>
+      <div class="part-img">
+        <img id="img-parte6" src="parte6.png" alt="Sucesso" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FERRAMENTAS -->
+<section class="tools-section" id="ferramentas">
+  <div class="container">
+    <div class="tools-header">
+      <span class="label" style="display:block; margin-bottom:14px;">Arsenal Completo</span>
+      <h2 class="sec-title">Ferramentas para<br>Criadores</h2>
+      <p style="font-family:'Inter',sans-serif; font-weight:400; font-size:15px; color:var(--muted); max-width:480px; margin:0 auto;">Selecionadas e testadas pelo ecossistema Overlens. Não são todas são as que importam.</p>
+    </div>
+
+    <div class="tools-cat">
+      <div class="cat-title">Inteligência Artificial para Criação</div>
+      <div class="tools-grid">
+        <a href="https://claude.ai/" target="_blank" class="tool-card">
+          <div class="tool-name">Claude</div>
+          <div class="tool-desc">Assistente de IA para texto, análise e raciocínio complexo (Anthropic)</div>
+          <div class="tool-url">↗ claude.ai</div>
+        </a>
+        <a href="https://chat.openai.com/" target="_blank" class="tool-card">
+          <div class="tool-name">ChatGPT</div>
+          <div class="tool-desc">Geração de texto, assistência em tarefas, integração com plugins</div>
+          <div class="tool-url">↗ openai.com</div>
+        </a>
+        <a href="https://www.midjourney.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Midjourney</div>
+          <div class="tool-desc">Geração de imagens artísticas por IA via Discord</div>
+          <div class="tool-url">↗ midjourney.com</div>
+        </a>
+        <a href="https://runwayml.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Runway</div>
+          <div class="tool-desc">Edição e geração de vídeos com IA</div>
+          <div class="tool-url">↗ runwayml.com</div>
+        </a>
+        <a href="https://www.suno.ai/" target="_blank" class="tool-card">
+          <div class="tool-name">Suno</div>
+          <div class="tool-desc">Geração de músicas completas por IA</div>
+          <div class="tool-url">↗ suno.ai</div>
+        </a>
+        <a href="https://www.udio.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Udio</div>
+          <div class="tool-desc">Geração de músicas completas por IA</div>
+          <div class="tool-url">↗ udio.com</div>
+        </a>
+        <a href="https://elevenlabs.io/" target="_blank" class="tool-card">
+          <div class="tool-name">ElevenLabs</div>
+          <div class="tool-desc">Clonagem e geração de voz realista por IA</div>
+          <div class="tool-url">↗ elevenlabs.io</div>
+        </a>
+        <a href="https://visualelectric.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Visual Electric</div>
+          <div class="tool-desc">Imagens realistas e detalhadas por IA</div>
+          <div class="tool-url">↗ visualelectric.com</div>
+        </a>
+        <a href="https://klingai.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Kling AI</div>
+          <div class="tool-desc">Geração de vídeos hiper-realistas com IA</div>
+          <div class="tool-url">↗ klingai.com</div>
+        </a>
+        <a href="https://www.krea.ai/" target="_blank" class="tool-card">
+          <div class="tool-name">KREA</div>
+          <div class="tool-desc">Geração de imagens com plano gratuito generoso</div>
+          <div class="tool-url">↗ krea.ai</div>
+        </a>
+        <a href="https://lumalabs.ai/" target="_blank" class="tool-card">
+          <div class="tool-name">Luma AI</div>
+          <div class="tool-desc">Geração de vídeos, imagens e objetos 3D por IA</div>
+          <div class="tool-url">↗ lumalabs.ai</div>
+        </a>
+        <a href="https://www.sudowrite.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Sudowrite</div>
+          <div class="tool-desc">IA especializada em escrita de ficção e storytelling</div>
+          <div class="tool-url">↗ sudowrite.com</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="tools-cat">
+      <div class="cat-title">Produtividade e Organização</div>
+      <div class="tools-grid">
+        <a href="https://docs.google.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Google Docs</div>
+          <div class="tool-desc">Documentos colaborativos e organização de ideias</div>
+          <div class="tool-url">↗ docs.google.com</div>
+        </a>
+        <a href="https://www.notion.so/" target="_blank" class="tool-card">
+          <div class="tool-name">Notion</div>
+          <div class="tool-desc">Documentação, tarefas, bases de conhecimento e IA integrada</div>
+          <div class="tool-url">↗ notion.so</div>
+        </a>
+        <a href="https://clickup.com/" target="_blank" class="tool-card">
+          <div class="tool-name">ClickUp</div>
+          <div class="tool-desc">Gestão de projetos com personalização avançada</div>
+          <div class="tool-url">↗ clickup.com</div>
+        </a>
+        <a href="https://linear.app/" target="_blank" class="tool-card">
+          <div class="tool-name">Linear</div>
+          <div class="tool-desc">Gestão de projetos para times de produto e engenharia</div>
+          <div class="tool-url">↗ linear.app</div>
+        </a>
+        <a href="https://cal.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Cal.com</div>
+          <div class="tool-desc">Agendamento de reuniões com integrações e personalização</div>
+          <div class="tool-url">↗ cal.com</div>
+        </a>
+        <a href="https://tally.so/" target="_blank" class="tool-card">
+          <div class="tool-name">Tally</div>
+          <div class="tool-desc">Formulários simples e poderosos com aparência clean</div>
+          <div class="tool-url">↗ tally.so</div>
+        </a>
+        <a href="https://milanote.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Milanote</div>
+          <div class="tool-desc">Quadro visual para moodboards e organização criativa</div>
+          <div class="tool-url">↗ milanote.com</div>
+        </a>
+        <a href="https://coda.io/" target="_blank" class="tool-card">
+          <div class="tool-name">Coda</div>
+          <div class="tool-desc">Docs interativos com tabelas, automações e integrações</div>
+          <div class="tool-url">↗ coda.io</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="tools-cat">
+      <div class="cat-title">Design e Prototipação</div>
+      <div class="tools-grid">
+        <a href="https://www.figma.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Figma</div>
+          <div class="tool-desc">Design de interfaces e prototipação colaborativa</div>
+          <div class="tool-url">↗ figma.com</div>
+        </a>
+        <a href="https://www.framer.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Framer</div>
+          <div class="tool-desc">Sites e landing pages com animações e interações avançadas</div>
+          <div class="tool-url">↗ framer.com</div>
+        </a>
+        <a href="https://www.canva.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Canva</div>
+          <div class="tool-desc">Design gráfico acessível para marketing e redes sociais</div>
+          <div class="tool-url">↗ canva.com</div>
+        </a>
+        <a href="https://spline.design/" target="_blank" class="tool-card">
+          <div class="tool-name">Spline</div>
+          <div class="tool-desc">Criação e animação 3D diretamente no navegador</div>
+          <div class="tool-url">↗ spline.design</div>
+        </a>
+        <a href="https://penpot.app/" target="_blank" class="tool-card">
+          <div class="tool-name">Penpot</div>
+          <div class="tool-desc">Ferramenta open-source para design e protótipos UI/UX</div>
+          <div class="tool-url">↗ penpot.app</div>
+        </a>
+        <a href="https://uizard.io/" target="_blank" class="tool-card">
+          <div class="tool-name">Uizard</div>
+          <div class="tool-desc">Interfaces geradas a partir de texto ou esboços com IA</div>
+          <div class="tool-url">↗ uizard.io</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="tools-cat">
+      <div class="cat-title">Desenvolvimento e No-Code</div>
+      <div class="tools-grid">
+        <a href="https://www.cursor.sh/" target="_blank" class="tool-card">
+          <div class="tool-name">Cursor</div>
+          <div class="tool-desc">Editor de código com assistente IA integrado</div>
+          <div class="tool-url">↗ cursor.sh</div>
+        </a>
+        <a href="https://replit.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Replit</div>
+          <div class="tool-desc">IDE online com colaboração em tempo real e deploy na nuvem</div>
+          <div class="tool-url">↗ replit.com</div>
+        </a>
+        <a href="https://vercel.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Vercel</div>
+          <div class="tool-desc">Deploy de aplicações web modernas com CDN global</div>
+          <div class="tool-url">↗ vercel.com</div>
+        </a>
+        <a href="https://supabase.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Supabase</div>
+          <div class="tool-desc">Backend instantâneo com autenticação, banco e APIs</div>
+          <div class="tool-url">↗ supabase.com</div>
+        </a>
+        <a href="https://www.make.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Make</div>
+          <div class="tool-desc">Automatização de fluxos entre serviços, sem código</div>
+          <div class="tool-url">↗ make.com</div>
+        </a>
+        <a href="https://v0.dev/" target="_blank" class="tool-card">
+          <div class="tool-name">V0 by Vercel</div>
+          <div class="tool-desc">Geração de código Next.js + Tailwind via prompts</div>
+          <div class="tool-url">↗ v0.dev</div>
+        </a>
+        <a href="https://flutterflow.io/" target="_blank" class="tool-card">
+          <div class="tool-name">FlutterFlow</div>
+          <div class="tool-desc">Builder visual de apps nativos com Flutter</div>
+          <div class="tool-url">↗ flutterflow.io</div>
+        </a>
+        <a href="https://www.weweb.io/" target="_blank" class="tool-card">
+          <div class="tool-name">WeWeb</div>
+          <div class="tool-desc">Builder de front-ends visuais com total controle de backend</div>
+          <div class="tool-url">↗ weweb.io</div>
+        </a>
+        <a href="https://lovable.dev/" target="_blank" class="tool-card">
+          <div class="tool-name">Lovable</div>
+          <div class="tool-desc">Criação de websites com alta estética usando IA</div>
+          <div class="tool-url">↗ lovable.dev</div>
+        </a>
+        <a href="https://www.glideapps.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Glide</div>
+          <div class="tool-desc">Apps baseados em planilhas, sem código</div>
+          <div class="tool-url">↗ glideapps.com</div>
+        </a>
+        <a href="https://www.bravostudio.app/" target="_blank" class="tool-card">
+          <div class="tool-name">Bravo Studio</div>
+          <div class="tool-desc">Transforme protótipos do Figma em apps nativos</div>
+          <div class="tool-url">↗ bravostudio.app</div>
+        </a>
+        <a href="https://www.builder.io/" target="_blank" class="tool-card">
+          <div class="tool-name">Builder.io</div>
+          <div class="tool-desc">CMS e builder visual para sites React e Next.js</div>
+          <div class="tool-url">↗ builder.io</div>
+        </a>
+        <a href="https://pory.io/" target="_blank" class="tool-card">
+          <div class="tool-name">Pory.io</div>
+          <div class="tool-desc">Portais web customizados conectados ao Airtable</div>
+          <div class="tool-url">↗ pory.io</div>
+        </a>
+        <a href="https://draftbit.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Draftbit</div>
+          <div class="tool-desc">Apps móveis visuais com exportação React Native</div>
+          <div class="tool-url">↗ draftbit.com</div>
+        </a>
+        <a href="https://www.bildr.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Bildr</div>
+          <div class="tool-desc">Web apps visuais com lógica e banco de dados interno</div>
+          <div class="tool-url">↗ bildr.com</div>
+        </a>
+        <a href="https://claude.ai/code" target="_blank" class="tool-card">
+          <div class="tool-name">Claude Code</div>
+          <div class="tool-desc">Assistente de codificação por IA para construir e automatizar</div>
+          <div class="tool-url">↗ claude.ai/code</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="tools-cat">
+      <div class="cat-title">Monetização e Vendas</div>
+      <div class="tools-grid">
+        <a href="https://stripe.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Stripe</div>
+          <div class="tool-desc">Pagamentos online, assinaturas e infraestrutura financeira global</div>
+          <div class="tool-url">↗ stripe.com</div>
+        </a>
+        <a href="https://gumroad.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Gumroad</div>
+          <div class="tool-desc">Venda de produtos digitais simples ebooks, cursos, etc.</div>
+          <div class="tool-url">↗ gumroad.com</div>
+        </a>
+        <a href="https://www.hotmart.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Hotmart</div>
+          <div class="tool-desc">Plataforma para infoprodutos no Brasil</div>
+          <div class="tool-url">↗ hotmart.com</div>
+        </a>
+        <a href="https://kiwify.com.br/" target="_blank" class="tool-card">
+          <div class="tool-name">Kiwify</div>
+          <div class="tool-desc">Plataforma para infoprodutos no Brasil</div>
+          <div class="tool-url">↗ kiwify.com.br</div>
+        </a>
+        <a href="https://www.memberstack.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Memberstack</div>
+          <div class="tool-desc">Controle de membros e conteúdo protegido em sites</div>
+          <div class="tool-url">↗ memberstack.com</div>
+        </a>
+        <a href="https://www.lemonsqueezy.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Lemon Squeezy</div>
+          <div class="tool-desc">Produtos digitais com impostos globais e gestão de SaaS</div>
+          <div class="tool-url">↗ lemonsqueezy.com</div>
+        </a>
+        <a href="https://ko-fi.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Ko-fi</div>
+          <div class="tool-desc">Doações, comissões e loja para criadores, com baixas taxas</div>
+          <div class="tool-url">↗ ko-fi.com</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="tools-cat" style="margin-bottom:0;">
+      <div class="cat-title">Automação e Integrações</div>
+      <div class="tools-grid">
+        <a href="https://www.make.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Make</div>
+          <div class="tool-desc">Automações complexas e visuais sem código</div>
+          <div class="tool-url">↗ make.com</div>
+        </a>
+        <a href="https://n8n.io/" target="_blank" class="tool-card">
+          <div class="tool-name">n8n</div>
+          <div class="tool-desc">Plataforma open-source de automação com hospedagem própria</div>
+          <div class="tool-url">↗ n8n.io</div>
+        </a>
+        <a href="https://www.bardeen.ai/" target="_blank" class="tool-card">
+          <div class="tool-name">Bardeen</div>
+          <div class="tool-desc">Automação no navegador com IA integrada e scraping visual</div>
+          <div class="tool-url">↗ bardeen.ai</div>
+        </a>
+        <a href="https://zapier.com/" target="_blank" class="tool-card">
+          <div class="tool-name">Zapier</div>
+          <div class="tool-desc">Conector entre mais de 6.000 apps essencial</div>
+          <div class="tool-url">↗ zapier.com</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NÍVEIS -->
+<section class="levels-section" id="niveis">
+  <div class="container">
+    <span class="label">Parte 7 Sua Jornada</span>
+    <h2 class="sec-title">Os Níveis<br>de Evolução</h2>
+    <p class="sec-body">A jornada de um criador não é linear, mas tem estágios claros. Na Overlens, mapeamos esses estágios com desafios e conquistas específicas.</p>
+    <div class="levels-grid">
+      <div class="level">
+        <div class="level-num">0</div>
+        <div class="badge badge-gray">Ponto de Partida</div>
+        <h3>Nível Zero Entropia</h3>
+        <p>Onde a maioria está. Muita energia, pouca direção. Ideias dispersas, execução fragmentada, resultados inconsistentes.</p>
+      </div>
+      <div class="level">
+        <div class="level-num">1</div>
+        <div class="badge badge-gray">Regulação</div>
+        <h3>Nível 1 Direção</h3>
+        <p>Clareza sobre o que construir. Uma ideia central definida. Foco inicial estabelecido.</p>
+      </div>
+      <div class="level">
+        <div class="level-num">2</div>
+        <div class="badge badge-gray">Regulação</div>
+        <h3>Nível 2 Validação</h3>
+        <p>Primeiras vendas. Prova de conceito. Confirmação de que existe demanda real para o que você criou.</p>
+      </div>
+      <div class="level gold">
+        <div class="level-num">3</div>
+        <div class="badge badge-gold">✦ Vanguarda</div>
+        <h3>Nível 3 Caixa</h3>
+        <p>Receita recorrente. Fluxo de caixa positivo. O negócio começa a se pagar.</p>
+      </div>
+      <div class="level gold">
+        <div class="level-num">4</div>
+        <div class="badge badge-gold">✦ Vanguarda</div>
+        <h3>Nível 4 Previsibilidade</h3>
+        <p>Sistemas que funcionam sem você empurrar. Resultados consistentes mês após mês.</p>
+      </div>
+      <div class="level gold">
+        <div class="level-num">5</div>
+        <div class="badge badge-gold">✦ Vanguarda</div>
+        <h3>Nível 5 Equipe</h3>
+        <p>Você deixa de ser o gargalo. Pessoas certas nos lugares certos. O negócio cresce além de você.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SÍNTESE -->
+<section class="summary-section">
+  <div class="container">
+    <div style="text-align:center;">
+      <span class="label" style="display:block; margin-bottom:14px;">Síntese Final</span>
+      <h2 class="sec-title">O Que Esse<br>Manual Ensinou</h2>
+    </div>
+    <div class="summary-grid">
+      <div class="sum-item">
+        <div class="sum-dot"></div>
+        <p><strong>O Valor Migrou</strong> da execução para a intenção e o critério. Saber o que criar importa mais do que saber como.</p>
+      </div>
+      <div class="sum-item">
+        <div class="sum-dot"></div>
+        <p><strong>Atenção é o Recurso Escasso</strong> relevância é o que diferencia o que permanece do que desaparece.</p>
+      </div>
+      <div class="sum-item">
+        <div class="sum-dot"></div>
+        <p><strong>Atualização não é Evolução</strong> consumir novidades pode ser uma forma sofisticada de procrastinar.</p>
+      </div>
+      <div class="sum-item">
+        <div class="sum-dot"></div>
+        <p><strong>Ferramentas Amplificam</strong> o que você já tem. Clareza acelera. Confusão se multiplica.</p>
+      </div>
+      <div class="sum-item">
+        <div class="sum-dot"></div>
+        <p><strong>Criar Sistemas é Sobrevivência</strong> cada trabalho deve fortalecer o próximo.</p>
+      </div>
+      <div class="sum-item">
+        <div class="sum-dot"></div>
+        <p><strong>O Silêncio vai Acontecer</strong> ausência de validação imediata não significa ausência de valor.</p>
+      </div>
+      <div class="sum-item">
+        <div class="sum-dot"></div>
+        <p><strong>Produção não é Progresso</strong> visibilidade não é valor. Comunidade não é dependência.</p>
+      </div>
+      <div class="sum-item">
+        <div class="sum-dot"></div>
+        <p><strong>Sucesso é Coerência, Autonomia e Continuidade</strong> o resto são métricas que você não controla.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="comunidade">
+  <div class="container">
+    <span class="label" style="display:block; text-align:center; margin-bottom:20px;">Parte 8 Continue com a Overlens</span>
+    <h2 class="cta-title">Não É Um Hobby.<br>É Uma Missão.</h2>
+    <p class="cta-sub">Somos mais de 7.000 mentes criativas unidas por um propósito: construir o futuro ao invés de aguardá-lo.</p>
+    <div class="programs-grid">
+      <div class="prog">
+        <div class="prog-label">Protocolo 3-2-1</div>
+        <p>60 minutos para entender o mapa completo da nova era da criação.</p>
+      </div>
+      <div class="prog">
+        <div class="prog-label">Atlas</div>
+        <p>Imersão de dois dias para estruturar e validar seu negócio criativo.</p>
+      </div>
+      <div class="prog">
+        <div class="prog-label">Overpass</div>
+        <p>Sistema de aprendizado com trilhas progressivas e desafios práticos.</p>
+      </div>
+      <div class="prog star">
+        <div class="prog-label">✦ Vanguarda</div>
+        <p>Aceleração de resultados com acompanhamento intensivo e diagnóstico semanal.</p>
+      </div>
+    </div>
+    <div class="cta-btns">
+      <a href="https://www.overlens.com.br" target="_blank" class="btn btn-white">
+        Acessar Overlens
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="https://www.overlens.com.br/overpass" target="_blank" class="btn btn-outline">Conhecer Overpass</a>
+    </div>
+    <div class="social-row">
+      <a href="https://www.instagram.com/0verlens" target="_blank" class="soc-btn">Instagram</a>
+      <a href="https://www.linkedin.com/company/overlens" target="_blank" class="soc-btn">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">Overlens</div>
+  <div class="foot-quote">"O futuro não é um destino. O futuro é um projeto."</div>
+  <p class="foot-copy" style="margin-bottom:6px;">Para quem escolhe criar com consciência.</p>
+  <p class="foot-copy" style="opacity:.3; margin-top:20px;">© 2025 Overlens <a href="https://www.overlens.com.br" target="_blank" style="color:var(--muted); text-decoration:none;">overlens.com.br</a></p>
+</footer>
+
+<script>
+  const secs  = document.querySelectorAll('[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 90) cur = s.id; });
+    links.forEach(l => {
+      l.style.color = l.getAttribute('href') === `#${cur}` ? 'var(--white)' : 'var(--muted)';
+    });
+  });
+</script>
+</body>
+</html>
